@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dating Rules Table</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-bar {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 12px 50px 12px 15px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-bar button {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .search-bar button:hover {
+            background: #5a67d8;
+            transform: scale(1.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            color: #333;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        tr {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        tr:hover {
+            background-color: #e3f2fd;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 80%;
+            max-width: 800px;
+            position: relative;
+            animation: slideIn 0.5s ease-out;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        .rule-image {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .rule-title {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .rule-description {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .color-animation {
+            animation: colorShift 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes colorShift {
+            0% {
+                filter: hue-rotate(0deg) saturate(100%) brightness(100%);
+                box-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+            }
+            50% {
+                filter: hue-rotate(180deg) saturate(150%) brightness(110%);
+                box-shadow: 0 0 30px rgba(118, 75, 162, 0.7);
+            }
+            100% {
+                filter: hue-rotate(360deg) saturate(200%) brightness(120%);
+                box-shadow: 0 0 40px rgba(102, 126, 234, 0.9);
+            }
+        }
+
+        .glow-effect {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 10px rgba(102, 126, 234, 0.5); }
+            to { box-shadow: 0 0 30px rgba(102, 126, 234, 0.9), 0 0 50px rgba(118, 75, 162, 0.7); }
+        }
+
+        .voice-button {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .voice-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            table {
+                font-size: 14px;
+            }
+            
+            th, td {
+                padding: 10px;
+            }
+            
+            .modal-content {
+                width: 95%;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Dating Rules Table</h1>
+        
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search for rules...">
+            <button onclick="searchRules()">🔍</button>
+        </div>
+
+        <table id="rulesTable">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Rule Name</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Rows will be populated by JavaScript -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Modal for displaying rule details -->
+    <div id="ruleModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <img id="ruleImage" class="rule-image" src="" alt="Rule Image">
+            <h2 id="ruleTitle" class="rule-title"></h2>
+            <p id="ruleDescription" class="rule-description"></p>
+            <button class="voice-button" onclick="speakText()">
+                🔊 Listen to AI Voice
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Sample data for dating rules
+        const datingRules = [
+            { number: 1, name: "3 Month Rule", description: "Wait at least three months before becoming exclusive to ensure compatibility." },
+            { number: 2, name: "6 Month Rule", description: "Typically considered the milestone where couples decide if they're ready for long-term commitment." },
+            { number: 3, name: "9 Month Rule", description: "Often marks the point where couples consider moving in together or getting engaged." },
+            { number: 4, name: "1 Year Rule", description: "Celebrated as the anniversary where relationships typically solidify into something more permanent." },
+            { number: 5, name: "2 Year Rule", description: "Many couples reach this milestone before considering marriage or having children." },
+            { number: 6, name: "3 Year Rule", description: "Often considered the point where relationships either grow stronger or face significant challenges." },
+            { number: 7, name: "5 Year Rule", description: "Couples who reach this milestone often report higher relationship satisfaction and stability." },
+            { number: 8, name: "7 Year Itch", description: "The common belief that relationships face increased temptation around the seventh year." },
+            { number: 9, name: "10 Year Rule", description: "Decade-long relationships often represent deep commitment and understanding between partners." },
+            { number: 10, name: "3-3-3 Rule", description: "Communicate 3 times daily, spend 3 hours together weekly, and plan 3 future dates monthly." },
+            { number: 11, name: "2-2-2 Rule", description: "Go on 2 dates per week, communicate twice daily, and plan 2 activities monthly." },
+            { number: 12, name: "3 Squeeze Rule", description: "Give your partner 3 affectionate squeezes throughout the day to maintain connection." },
+            { number: 13, name: "New Year New Ex Rule", description: "Some people believe starting fresh relationships at the beginning of the year brings good luck." },
+            { number: 14, name: "Valentine's Day Rule", description: "Many couples see Valentine's Day as a test of their relationship's health." },
+            { number: 15, name: "Anniversary Rule", description: "Regularly celebrating anniversaries helps reinforce commitment and appreciation." },
+            { number: 16, name: "First Date Rule", description: "Keep first dates under 90 minutes to avoid awkwardness and allow for easy exits." },
+            { number: 17, name: "Second Date Rule", description: "Plan a second date within 48 hours to show continued interest." },
+            { number: 18, name: "Third Date Rule", description: "By the third date, many people decide if there's potential for a serious relationship." },
+            { number: 19, name: "90-Day Challenge", description: "Focus intensely on building connection during the first 90 days without major commitments." },
+            { number: 20, name: "180-Day Review", description: "Evaluate relationship progress after six months to determine if goals align." },
+            { number: 21, name: "365-Day Milestone", description: "Celebrate the one-year mark with meaningful gestures to acknowledge growth." },
+            { number: 22, name: "2-Year Checkpoint", description: "Assess long-term compatibility and future plans after two years together." },
+            { number: 23, name: "3-Year Growth Period", description: "Focus on personal and joint development during the third year of dating." },
+            { number: 24, name: "5-Year Vision", description: "Discuss life goals and expectations for the next five years to ensure alignment." },
+            { number: 25, name: "7-Year Commitment", description: "Many couples view seven years as a significant milestone indicating lasting partnership." },
+            { number: 26, name: "10-Year Partnership", description: "Decade-long relationships often involve deeper intimacy and shared history." },
+            { number: 27, name: "Golden Anniversary", description: "While traditionally 50 years, some modern couples celebrate 10-year milestones similarly." },
+            { number: 28, name: "Monthly Check-In", description: "Schedule regular conversations about relationship satisfaction and needs." },
+            { number: 29, name: "Quarterly Planning", description: "Plan activities and goals together every three months to maintain excitement." },
+            { number: 30, name: "Annual Review", description: "Reflect on relationship progress and set new goals once a year." },
+            { number: 31, name: "Birthday Rule", description: "Remembering important birthdays demonstrates care and commitment." },
+            { number: 32, name: "Holiday Rule", description: "Navigating holidays together tests relationship flexibility and compromise." },
+            { number: 33, name: "Vacation Rule", description: "Taking trips together reveals how well couples handle stress and new experiences." },
+            { number: 34, name: "Conflict Resolution Rule", description: "Address disagreements within 24 hours to prevent resentment buildup." },
+            { number: 35, name: "Apology Rule", description: "Offer sincere apologies within an hour of hurting your partner." },
+            { number: 36, name: "Forgiveness Rule", description: "Practice forgiveness within three days to maintain emotional health." },
+            { number: 37, name: "Gratitude Practice", description: "Express appreciation daily to foster positive feelings in the relationship." },
+            { number: 38, name: "Quality Time Rule", description: "Dedicate at least 20 minutes of undivided attention daily to your partner." },
+            { number: 39, name: "Date Night Rule", description: "Have a weekly date night to keep romance alive and prioritize the relationship." },
+            { number: 40, name: "Surprise Rule", description: "Plan spontaneous surprises at least once a month to maintain excitement." },
+            { number: 41, name: "Communication Rule", description: "Use 'I' statements instead of 'you' statements during difficult conversations." },
+            { number: 42, name: "Listening Rule", description: "Listen actively without interrupting for at least 5 minutes during discussions." },
+            { number: 43, name: "Respect Boundaries", description: "Always respect your partner's personal space and boundaries." },
+            { number: 44, name: "Trust Building", description: "Be transparent and honest to build and maintain trust in the relationship." },
+            { number: 45, name: "Support System", description: "Encourage each other's dreams and provide emotional support during challenges." },
+            { number: 46, name: "Shared Goals", description: "Set and work toward mutual goals to strengthen partnership bonds." },
+            { number: 47, name: "Individual Growth", description: "Support personal development while growing together as a couple." },
+            { number: 48, name: "Financial Transparency", description: "Maintain open communication about finances to avoid conflicts." },
+            { number: 49, name: "Family Integration", description: "Gradually introduce partners to family members at appropriate stages." },
+            { number: 50, name: "Friendship Foundation", description: "Build a strong friendship base to enhance romantic love and longevity." },
+            { number: 51, name: "Patience Practice", description: "Develop patience through mindfulness exercises to handle relationship stresses." },
+            { number: 52, name: "Empathy Development", description: "Work on understanding your partner's perspective even when you disagree." },
+            { number: 53, name: "Compromise Skill", description: "Learn to find middle ground in disagreements without sacrificing core values." },
+            { number: 54, name: "Humor Maintenance", description: "Keep laughter in the relationship through inside jokes and playful interactions." },
+            { number: 55, name: "Romance Ritual", description: "Create consistent romantic rituals like morning texts or goodnight calls." },
+            { number: 56, name: "Adventure Sharing", description: "Explore new activities together to keep the relationship exciting." },
+            { number: 57, name: "Tradition Creation", description: "Establish unique traditions that become special memories for your relationship." },
+            { number: 58, name: "Memory Preservation", description: "Document important moments through photos or journals to cherish later." },
+            { number: 59, name: "Future Planning", description: "Regularly discuss future aspirations to ensure you're aligned in life direction." },
+            { number: 60, name: "Intimacy Balance", description: "Maintain physical and emotional intimacy according to both partners' needs." },
+            { number: 61, name: "Personal Space Respect", description: "Allow each other alone time to recharge and maintain individual identities." },
+            { number: 62, name: "Conflict Prevention", description: "Identify and address potential conflict triggers proactively." },
+            { number: 63, name: "Repair Attempts", description: "Make genuine efforts to repair relationship damage after arguments." },
+            { number: 64, name: "Positive Reinforcement", description: "Regularly acknowledge and appreciate positive behaviors in your partner." },
+            { number: 65, name: "Stress Management", description: "Support each other during stressful periods without taking things personally." },
+            { number: 66, name: "Health Priority", description: "Encourage healthy habits and support each other's wellness journeys." },
+            { number: 67, name: "Growth Mindset", description: "Approach relationship challenges as opportunities for learning and improvement." },
+            { number: 68, name: "Flexibility Adaptation", description: "Remain adaptable to life changes and unexpected circumstances together." },
+            { number: 69, name: "Appreciation Expression", description: "Verbally express gratitude regularly to reinforce positive relationship dynamics." },
+            { number: 70, name: "Problem-Solving Team", description: "Tackle issues together as a united team rather than opposing forces." },
+            { number: 71, name: "Emotional Safety", description: "Create an environment where both partners feel safe to share vulnerabilities." },
+            { number: 72, name: "Shared Values Alignment", description: "Ensure core values like honesty, respect, and kindness are shared priorities." },
+            { number: 73, name: "Love Languages Understanding", description: "Learn and practice each other's primary love languages consistently." },
+            { number: 74, name: "Forgiveness Capacity", description: "Develop the ability to forgive genuinely and move forward without resentment." },
+            { number: 75, name: "Commitment Renewal", description: "Periodically reaffirm commitment to each other through words and actions." },
+            { number: 76, name: "Long-Distance Connection", description: "Maintain strong connections through regular communication during separations." },
+            { number: 77, name: "Reunion Anticipation", description: "Look forward to reunions positively to enhance reunion happiness." },
+            { number: 78, name: "Separation Reflection", description: "Use time apart constructively to appreciate the relationship more deeply." },
+            { number: 79, name: "Technology Balance", description: "Limit digital distractions during quality time to focus on each other." },
+            { number: 80, name: "Social Media Etiquette", description: "Establish guidelines for social media interactions that respect the relationship." },
+            { number: 81, name: "Gift Giving Thoughtfulness", description: "Choose gifts that reflect thoughtfulness rather than monetary value." },
+            { number: 82, name: "Anniversary Creativity", description: "Plan unique anniversary celebrations that reflect your relationship style." },
+            { number: 83, name: "Milestone Celebration", description: "Acknowledge and celebrate relationship milestones meaningfully." },
+            { number: 84, name: "Challenge Acceptance", description: "View relationship challenges as opportunities for growth rather than threats." },
+            { number: 85, name: "Solution Focus", description: "Concentrate on solutions rather than dwelling on problems during conflicts." },
+            { number: 86, name: "Learning Orientation", description: "Approach relationship knowledge gaps with curiosity and openness to learn." },
+            { number: 87, name: "Wisdom Application", description: "Apply relationship advice selectively based on what works for your unique bond." },
+            { number: 88, name: "Experience Sharing", description: "Share life experiences openly to deepen understanding and connection." },
+            { number: 89, name: "Vulnerability Practice", description: "Gradually increase vulnerability to build deeper emotional intimacy." },
+            { number: 90, name: "Authenticity Maintenance", description: "Stay true to yourself while being mindful of your partner's feelings." },
+            { number: 91, name: "Kindness Consistency", description: "Practice small acts of kindness daily to nurture relationship warmth." },
+            { number: 92, name: "Patience Cultivation", description: "Develop patience through mindfulness practices and perspective-taking." },
+            { number: 93, name: "Empathy Enhancement", description: "Actively work on improving empathy through active listening and validation." },
+            { number: 94, name: "Compassion Development", description: "Cultivate compassion for your partner during difficult times." },
+            { number: 95, name: "Understanding Deepening", description: "Continuously seek to understand your partner on deeper levels." },
+            { number: 96, name: "Acceptance Practice", description: "Learn to accept your partner's flaws while focusing on strengths." },
+            { number: 97, name: "Growth Encouragement", description: "Support and encourage each other's personal and professional growth." },
+            { number: 98, name: "Dream Support", description: "Help each other pursue individual dreams while maintaining the relationship." },
+            { number: 99, name: "Legacy Building", description: "Work together to create a meaningful legacy through shared values and goals." },
+            { number: 100, name: "Eternal Love Principle", description: "Believe in and cultivate love that endures through all life's seasons." }
+        ];
+
+        let currentSpeechSynthesis = null;
+
+        // Populate the table with rules
+        function populateTable() {
+            const tbody = document.querySelector('#rulesTable tbody');
+            tbody.innerHTML = '';
+            
+            datingRules.forEach(rule => {
+                const row = document.createElement('tr');
+                row.onclick = () => showModal(rule);
+                
+                row.innerHTML = `
+                    <td>${rule.number}</td>
+                    <td>${rule.name}</td>
+                    <td>${rule.description.substring(0, 50)}...</td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+        }
+
+        // Show modal with rule details
+        function showModal(rule) {
+            const modal = document.getElementById('ruleModal');
+            const title = document.getElementById('ruleTitle');
+            const description = document.getElementById('ruleDescription');
+            const image = document.getElementById('ruleImage');
+            
+            title.textContent = `${rule.number}. ${rule.name}`;
+            description.textContent = rule.description;
+            image.src = `https://picsum.photos/seed/${rule.name.replace(/\s+/g, '')}/600/400.jpg`;
+            image.alt = rule.name;
+            
+            modal.style.display = 'block';
+            
+            // Apply color animation
+            setTimeout(() => {
+                title.classList.add('color-animation');
+                description.classList.add('color-animation');
+                image.classList.add('color-animation');
+            }, 500);
+            
+            // Start glow effect after color animation
+            setTimeout(() => {
+                title.classList.add('glow-effect');
+                description.classList.add('glow-effect');
+                image.classList.add('glow-effect');
+            }, 2500);
+        }
+
+        // Close modal
+        function closeModal() {
+            const modal = document.getElementById('ruleModal');
+            modal.style.display = 'none';
+            
+           // Remove animations
+            const animatedElements = document.querySelectorAll('.color-animation, .glow-effect');
+            animatedElements.forEach(el => {
+                el.classList.remove('color-animation', 'glow-effect');
+            });
+        }
+
+        // Speak text using AI voice
+        function speakText() {
+            const description = document.getElementById('ruleDescription').textContent;
+            const voiceButton = event.target;
+            
+            // Cancel any ongoing speech
+            if (currentSpeechSynthesis && currentSpeechSynthesis.speaking) {
+                currentSpeechSynthesis.cancel();
+            }
+            
+            // Create loading indicator
+            voiceButton.innerHTML = '<span class="loading"></span> Speaking...';
+            voiceButton.disabled = true;
+            
+            // Configure speech synthesis
+            const utterance = new SpeechSynthesisUtterance(description);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.9;
+            utterance.pitch = 1;
+            
+            // Handle speech completion
+            utterance.onend = () => {
+                voiceButton.innerHTML = '🔊 Listen to AI Voice';
+                voiceButton.disabled = false;
+            };
+            
+            // Start speaking
+            currentSpeechSynthesis = utterance;
+            speechSynthesis.speak(utterance);
+        }
+
+        // Search functionality
+        function searchRules() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const filteredRules = datingRules.filter(rule => 
+                rule.name.toLowerCase().includes(searchTerm) || 
+                rule.description.toLowerCase().includes(searchTerm)
+            );
+            
+            const tbody = document.querySelector('#rulesTable tbody');
+            tbody.innerHTML = '';
+            
+            filteredRules.forEach(rule => {
+                const row = document.createElement('tr');
+                row.onclick = () => showModal(rule);
+                
+                row.innerHTML = `
+                    <td>${rule.number}</td>
+                    <td>${rule.name}</td>
+                    <td>${rule.description.substring(0, 50)}...</td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+        }
+
+        // Allow Enter key to trigger search
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchRules();
+            }
+        });
+
+        // Close modal when clicking outside content
+        window.onclick = function(event) {
+            const modal = document.getElementById('ruleModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        };
+
+        // Initialize table on page load
+        document.addEventListener('DOMContentLoaded', populateTable);
+    </script>
+</body>
+</html>
